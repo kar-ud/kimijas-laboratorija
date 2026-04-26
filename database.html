@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Publiskā datubāze — ĶLUS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; min-height: 100vh; background: #f8faff; }
+
+    /* Galvene */
+    .topbar {
+      background: #fff;
+      border-bottom: 1px solid #e0e8f8;
+      padding: 14px 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .back-link {
+      color: #5a6075; font-size: 0.88rem; text-decoration: none;
+      display: flex; align-items: center; gap: 6px; transition: color 0.2s;
+    }
+    .back-link:hover { color: #1a73e8; }
+    .back-link::before { content: '←'; font-size: 1rem; }
+
+    /* Saturs */
+    .content {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 48px 30px 80px;
+    }
+
+    .page-title {
+      font-family: 'Sora', sans-serif;
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #1a73e8;
+      margin-bottom: 6px;
+    }
+
+    .page-subtitle {
+      color: #1a73e8;
+      font-size: 0.9rem;
+      text-decoration: underline;
+      margin-bottom: 28px;
+      cursor: pointer;
+    }
+
+    /* Meklēšana + filtri */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #fff;
+      border: 1.5px solid #d0d8f0;
+      border-radius: 8px;
+      padding: 9px 14px;
+      flex: 1;
+      min-width: 200px;
+      max-width: 320px;
+    }
+
+    .search-box input {
+      border: none; outline: none; font-size: 0.9rem;
+      color: #1a1a2e; width: 100%; font-family: 'Inter', sans-serif;
+      background: transparent;
+    }
+
+    .search-box input::placeholder { color: #b0b8d0; }
+
+    .search-icon { color: #b0b8d0; font-size: 1rem; }
+
+    .filter-btn {
+      padding: 9px 20px;
+      border-radius: 20px;
+      border: 1.5px solid #d0d8f0;
+      background: #fff;
+      font-size: 0.88rem;
+      color: #3a3a50;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .filter-btn:hover, .filter-btn.active {
+      background: #1a73e8;
+      color: #fff;
+      border-color: #1a73e8;
+    }
+
+    /* Tabula */
+    .table-wrapper {
+      background: #fff;
+      border-radius: 12px;
+      border: 1px solid #e0e8f8;
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(26,115,232,0.06);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead tr {
+      background: #1a73e8;
+    }
+
+    thead th {
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 14px 18px;
+      text-align: left;
+      letter-spacing: 0.02em;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid #f0f4ff;
+      transition: background 0.15s;
+    }
+
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f0f6ff; }
+
+    tbody td {
+      padding: 13px 18px;
+      font-size: 0.9rem;
+      color: #3a3a50;
+    }
+
+    .td-id { color: #9aa0b8; font-size: 0.82rem; }
+    .td-name { font-weight: 600; color: #1a1a2e; }
+    .td-comment { color: #8090b0; font-style: italic; }
+
+    /* Ziņot par kļūdu */
+    .report-btn {
+      position: fixed;
+      bottom: 24px; right: 30px;
+      background: #e53935; color: #fff;
+      padding: 8px 18px; border-radius: 6px;
+      font-size: 0.82rem; cursor: pointer; border: none; transition: background 0.2s;
+    }
+    .report-btn:hover { background: #b71c1c; }
+  </style>
+</head>
+<body>
+
+  <!-- Augšējā josla ar atpakaļ saiti -->
+  <div class="topbar">
+    <a href="index.html" class="back-link">Atpakaļ uz sākumlapu</a>
+  </div>
+
+  <div class="content">
+    <h1 class="page-title">Publiskā datubāze</h1>
+    <p class="page-subtitle">Šajā datubāzē Tu vari apskatīt pieejamās vielas un aprīkojumu</p>
+
+    <!-- Meklēšana un filtri -->
+    <div class="controls-row">
+      <div class="search-box">
+        <span class="search-icon">&#128269;</span>
+        <input type="text" id="searchInput" placeholder="Search" oninput="filterTable()"/>
+      </div>
+      <button class="filter-btn active" onclick="filterBy('visi', this)">Rādīt visu</button>
+      <button class="filter-btn" onclick="filterBy('Viela', this)">Rādīt vielas</button>
+      <button class="filter-btn" onclick="filterBy('Aprīkojums', this)">Rādīt aprīkojumu</button>
+    </div>
+
+    <!-- Datubāzes tabula -->
+    <div class="table-wrapper">
+      <table id="dataTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Nosaukums</th>
+            <th>Tips</th>
+            <th>Apakštips</th>
+            <th>Skaits</th>
+            <th>Svars</th>
+            <th>Komentāri</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody">
+          <tr data-tips="Aprīkojums">
+            <td class="td-id">KL1042724</td>
+            <td class="td-name">Katalizators</td>
+            <td>Aprīkojums</td>
+            <td>Trauks</td>
+            <td>23</td>
+            <td></td>
+            <td class="td-comment">Daži komentāri</td>
+          </tr>
+          <tr data-tips="Aprīkojums">
+            <td class="td-id">KL1042723</td>
+            <td class="td-name">Birete</td>
+            <td>Aprīkojums</td>
+            <td>Trauks</td>
+            <td>20</td>
+            <td></td>
+            <td class="td-comment">Daži komentāri</td>
+          </tr>
+          <tr data-tips="Viela">
+            <td class="td-id">KL1042742</td>
+            <td class="td-name">HCl</td>
+            <td>Viela</td>
+            <td>Skābe</td>
+            <td>19</td>
+            <td>40</td>
+            <td class="td-comment">Daži komentāri</td>
+          </tr>
+          <tr data-tips="Aprīkojums">
+            <td class="td-id">KL1042724</td>
+            <td class="td-name">Kolba</td>
+            <td>Aprīkojums</td>
+            <td>Trauks</td>
+            <td>20</td>
+            <td></td>
+            <td class="td-comment">Daži komentāri</td>
+          </tr>
+          <tr data-tips="Viela">
+            <td class="td-id">KL1042534</td>
+            <td class="td-name">Fe</td>
+            <td>Viela</td>
+            <td>Metāls</td>
+            <td>48</td>
+            <td>10</td>
+            <td class="td-comment">Daži komentāri</td>
+          </tr>
+          <tr data-tips="Viela">
+            <td class="td-id">KL1442721</td>
+            <td class="td-name">Na</td>
+            <td>Viela</td>
+            <td>Metāls</td>
+            <td>20</td>
+            <td>20</td>
+            <td class="td-comment">Daži komentāri</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <button class="report-btn">Ziņot par kļūdu</button>
+
+  <script>
+    let aktivaisFilters = 'visi';
+
+    // Filtrēšana pēc tipa (Viela / Aprīkojums / visi)
+    function filterBy(tips, btn) {
+      aktivaisFilters = tips;
+      // Noņem active klasei visiem pogiem
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      filterTable();
+    }
+
+    // Meklēšana + tipa filtrs
+    function filterTable() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      const rows = document.querySelectorAll('#tableBody tr');
+
+      rows.forEach(row => {
+        const teksts = row.textContent.toLowerCase();
+        const tips = row.getAttribute('data-tips');
+        const tipaAtbilst = (aktivaisFilters === 'visi') || (tips === aktivaisFilters);
+        const meklesanaAtbilst = teksts.includes(query);
+        row.style.display = (tipaAtbilst && meklesanaAtbilst) ? '' : 'none';
+      });
+    }
+  </script>
+
+</body>
+</html>

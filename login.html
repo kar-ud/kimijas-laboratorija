@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pieslēgties — ĶLUS</title>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet"/>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Inter', sans-serif; height: 100vh; display: flex; overflow: hidden; }
+
+    .left-panel {
+      width: 38%;
+      background: linear-gradient(160deg, #1a73e8 0%, #0d47a1 100%);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 40px; position: relative; overflow: hidden;
+    }
+    .left-panel::before {
+      content: ''; position: absolute; width: 320px; height: 320px;
+      border-radius: 50%; background: rgba(255,255,255,0.06); top: -80px; left: -80px;
+    }
+    .left-panel::after {
+      content: ''; position: absolute; width: 200px; height: 200px;
+      border-radius: 50%; background: rgba(255,255,255,0.05); bottom: -40px; right: -40px;
+    }
+    .brand-title { font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 700; color: #fff; text-align: center; line-height: 1.2; }
+    .brand-divider { width: 50px; height: 2px; background: rgba(255,255,255,0.5); margin: 14px auto; }
+    .brand-subtitle { color: rgba(255,255,255,0.85); font-size: 0.9rem; text-align: center; margin-bottom: 40px; }
+    .illustration { width: 200px; height: 200px; position: relative; z-index: 1; }
+    .illustration svg { width: 100%; height: 100%; }
+
+    .right-panel {
+      flex: 1; background: #f8faff;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 60px 70px; position: relative;
+    }
+    .back-link {
+      position: absolute; top: 28px; left: 30px;
+      color: #5a6075; font-size: 0.88rem; text-decoration: none;
+      display: flex; align-items: center; gap: 6px; transition: color 0.2s;
+    }
+    .back-link:hover { color: #1a73e8; }
+    .back-link::before { content: '←'; font-size: 1rem; }
+
+    .form-heading { font-family: 'Sora', sans-serif; font-size: 2.4rem; font-weight: 700; color: #1a1a2e; margin-bottom: 6px; }
+    .form-subheading { color: #5a6075; font-size: 0.93rem; margin-bottom: 36px; }
+
+    .field-group { margin-bottom: 20px; }
+    .field-label { display: block; font-size: 0.85rem; color: #3a3a50; margin-bottom: 7px; font-weight: 500; }
+    .field-input {
+      width: 100%; max-width: 360px; padding: 11px 14px;
+      border: 1.5px solid #d0d8f0; border-radius: 8px;
+      font-size: 0.93rem; color: #1a1a2e; background: #fff;
+      outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+      font-family: 'Inter', sans-serif;
+    }
+    .field-input::placeholder { color: #b0b8d0; }
+    .field-input:focus { border-color: #1a73e8; box-shadow: 0 0 0 3px rgba(26,115,232,0.12); }
+
+    .btn-login {
+      margin-top: 10px; padding: 12px 32px;
+      background: #1a73e8; color: #fff; border: none; border-radius: 8px;
+      font-size: 0.95rem; font-weight: 500; cursor: pointer;
+      transition: all 0.2s; font-family: 'Inter', sans-serif;
+    }
+    .btn-login:hover { background: #1558b0; transform: translateY(-2px); box-shadow: 0 6px 20px rgba(26,115,232,0.3); }
+
+    .register-row { margin-top: 22px; font-size: 0.88rem; color: #5a6075; }
+    .register-row a { color: #1a73e8; text-decoration: none; font-weight: 500; }
+    .register-row a:hover { text-decoration: underline; }
+
+    .report-btn {
+      position: absolute; bottom: 24px; right: 30px;
+      background: #e53935; color: #fff; padding: 8px 18px;
+      border-radius: 6px; font-size: 0.82rem; cursor: pointer; border: none; transition: background 0.2s;
+    }
+    .report-btn:hover { background: #b71c1c; }
+  </style>
+</head>
+<body>
+  <div class="left-panel">
+    <div class="brand-title">Esi sveicināts<br>ĶLUS</div>
+    <div class="brand-divider"></div>
+    <p class="brand-subtitle">Tavas laboratorijas uzskaites sistēma</p>
+    <div class="illustration">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M80 60 L80 110 L50 155 Q45 165 55 165 L145 165 Q155 165 150 155 L120 110 L120 60 Z"
+              fill="rgba(255,255,255,0.15)" stroke="rgba(255,255,255,0.6)" stroke-width="3"/>
+        <path d="M65 140 L55 155 Q50 163 58 165 L142 165 Q150 165 145 155 L135 140 Z"
+              fill="rgba(100,200,255,0.45)"/>
+        <circle cx="90" cy="148" r="5" fill="rgba(255,255,255,0.5)"/>
+        <circle cx="110" cy="155" r="3" fill="rgba(255,255,255,0.4)"/>
+        <circle cx="100" cy="143" r="4" fill="rgba(255,255,255,0.35)"/>
+        <rect x="80" y="48" width="40" height="14" rx="4"
+              fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.5)" stroke-width="2"/>
+        <circle cx="40" cy="80" r="4" fill="rgba(255,255,255,0.3)"/>
+        <circle cx="160" cy="70" r="6" fill="rgba(255,255,255,0.2)"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="right-panel">
+    <a href="index.html" class="back-link">Atpakaļ uz sākumlapu</a>
+    <h1 class="form-heading">Pieslēgties</h1>
+    <p class="form-subheading">Ķīmijas laboratorijas uzskaites sistēmai</p>
+
+    <div class="field-group">
+      <label class="field-label" for="username">Lietotājvārds</label>
+      <input class="field-input" type="text" id="username" placeholder="Ievadīt lietotājvārdu"/>
+    </div>
+    <div class="field-group">
+      <label class="field-label" for="password">Parole</label>
+      <input class="field-input" type="password" id="password" placeholder="Ievadīt paroli"/>
+    </div>
+
+    <button class="btn-login" onclick="pieslégties()">Pieslēgties</button>
+
+    <p class="register-row">Neesi vēl reģistrēts? <a href="#">Izveidot profilu</a></p>
+    <button class="report-btn">Ziņot par kļūdu</button>
+  </div>
+
+  <script>
+    function pieslégties() {
+      const user = document.getElementById('username').value.trim();
+      const pass = document.getElementById('password').value.trim();
+      if (!user || !pass) {
+        alert('Lūdzu ievadiet lietotājvārdu un paroli!');
+        return;
+      }
+      alert('Pieslēgšanās veiksmīga! Laipni lūdzam, ' + user + '!');
+    }
+  </script>
+</body>
+</html>
